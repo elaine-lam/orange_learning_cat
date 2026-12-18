@@ -1,0 +1,10 @@
+{
+  "name": "reading-cat",
+  "version": "7.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check assets/js/app.js && node --check assets/js/legacy.js && node --check assets/js/legacy-auth.js"
+  }
+}

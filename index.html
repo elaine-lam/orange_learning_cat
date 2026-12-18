@@ -3,65 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#f6f4eb">
   <meta name="application-name" content="讀書貓">
   <meta name="apple-mobile-web-app-title" content="讀書貓">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="讀書貓原有私人日文學習空間。">
-  <title>讀書貓 · 私人學習</title>
-  <link rel="icon" href="./icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <meta name="description" content="讀書貓：屬於你嘅日文程度、私人題庫同每日練習。">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./legacy.css">
-
-  <!--
-    Reading Cat repository map
-      index.html / legacy.css / legacy.js : v6 private learning page
-      auth.js                           : v6 owner-only login and validation
-      beta.html / beta.css / beta.js    : v7 multi-user learning + placement quiz
-      sw.js                             : offline page-shell caching
-    Private question bank, progress and any secret keys are NEVER embedded here.
-  -->
-  <script defer src="./auth.js"></script>
-  <script defer src="./legacy.js"></script>
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <title>讀書貓 · 每日學習</title>
+  <script defer src="./assets/js/app.js"></script>
 </head>
 <body>
-  <!-- Signed-out page. auth.js reveals this until the owner login succeeds. -->
-  <section id="login-panel" hidden>
-    <img src="./icon-192.png" width="80" height="80" alt="讀書貓橘貓圖標">
-    <h1>讀書貓</h1>
-    <p>原有私人學習空間 · v6</p>
-    <form id="login-form">
-      <label for="login-email">電郵</label>
-      <input id="login-email" name="email" type="email" autocomplete="username" required>
-      <label for="login-password">密碼</label>
-      <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-      <button type="submit" class="btn wide">登入</button>
-    </form>
-    <p id="login-message" role="status" aria-live="polite"></p>
-    <p class="beta-link"><a href="./beta.html">多用戶學習版 · 程度診斷</a></p>
-  </section>
-
-  <!-- Owner-only learning interface: data is loaded after authorization. -->
-  <main class="shell" hidden>
-    <header>
-      <div class="brand-wrap">
-        <img class="brand-icon" src="./icon-192.png" alt="">
-        <div class="brand">讀書貓<small>NIHONGO / EVERYDAY</small></div>
-      </div>
-      <span class="pill">N2 → 實用日語 · v6 私人版</span>
-      <button id="pwa-logout" class="btn secondary" style="padding:6px 10px;min-height:36px">登出</button>
+  <main class="page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="讀書貓首頁">
+        <img src="./icon-192.png" width="68" height="68" alt="讀書貓橘貓圖標">
+        <div><strong>讀書貓</strong><span>NIHONGO · YOUR WAY</span></div>
+      </a>
+      <button id="logout" class="secondary small" hidden>登出</button>
     </header>
-    <div id="view"></div>
-  </main>
 
-  <!-- v6 navigation; legacy.js attaches each tab's handler. -->
-  <nav class="nav" aria-label="主要導覽" hidden>
-    <button data-tab="home"><span>⌂</span>首頁</button>
-    <button data-tab="bank"><span>▤</span>題庫</button>
-    <button data-tab="review"><span>↻</span>錯題</button>
-    <button data-tab="stats"><span>▥</span>進度</button>
-  </nav>
+    <div id="message" role="status" aria-live="polite" class="status" hidden></div>
+
+    <!-- Login and account access are handled by assets/js/app.js. -->
+    <section id="login" class="card">
+      <p class="kicker">WELCOME BACK</p>
+      <h1>每日一點點，日文進步多一點。</h1>
+      <p class="note">使用獲邀請嘅學習帳戶登入。每位用戶都有獨立進度及私人題庫。</p>
+      <form id="login-form">
+        <label for="login-email">電郵</label>
+        <input id="login-email" type="email" name="email" autocomplete="username" required>
+        <label for="login-password">密碼</label>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+        <button type="submit">登入讀書貓</button>
+      </form>
+      <p class="note">邀請制 · 所有帳戶由同一入口登入，個人學習資料互相隔離。</p>
+    </section>
+
+    <!-- Authorized app: navigation/content rendered by feature modules in src/app/. -->
+    <section id="app" hidden>
+      <section class="intro">
+        <p class="kicker">YOUR LEARNING SPACE</p>
+        <h1>慢慢練，日日進步。</h1>
+        <p>按自己嘅日文程度練習、記低錯題，同你嘅讀書貓一齊成長。</p>
+      </section>
+      <div class="bar">
+        <span id="identity" class="pill">學習會員</span>
+        <span id="connectivity" class="pill warm">線上</span>
+        <span id="header-level" class="pill">程度待評估</span>
+        <a id="legacy-link" href="./legacy.html" hidden>我的原有題庫 · 599 題</a>
+      </div>
+      <nav class="nav-tabs" aria-label="功能選擇">
+        <button type="button" data-view="practice" class="selected">練習</button>
+        <button type="button" data-view="assessment">程度</button>
+        <button type="button" data-view="banks">題庫</button>
+        <button type="button" data-view="progress">進度</button>
+        <button type="button" data-view="settings">設定</button>
+      </nav>
+      <div id="content"></div>
+    </section>
+  </main>
 </body>
 </html>

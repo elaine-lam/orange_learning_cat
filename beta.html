@@ -2,68 +2,13 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f4eb">
-  <meta name="application-name" content="讀書貓">
-  <meta name="apple-mobile-web-app-title" content="讀書貓">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="description" content="讀書貓：屬於你嘅日文程度、私人題庫同每日練習。">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./beta.css">
-  <title>讀書貓 · 多用戶學習</title>
-  <script defer src="./beta.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>讀書貓 · 網址已統一</title>
+  <meta http-equiv="refresh" content="0;url=./">
+  <link rel="canonical" href="./">
+  <script>location.replace('./');</script>
 </head>
 <body>
-  <main class="page">
-    <header class="site-header">
-      <a class="brand" href="./beta.html" aria-label="讀書貓首頁">
-        <img src="./icon-192.png" width="68" height="68" alt="讀書貓橘貓圖標">
-        <div><strong>讀書貓</strong><span>NIHONGO · YOUR WAY</span></div>
-      </a>
-      <button id="logout" class="secondary small" hidden>登出</button>
-    </header>
-
-    <div id="message" role="status" aria-live="polite" class="status" hidden></div>
-
-    <!-- Identity: signed-out view. -->
-    <section id="login" class="card">
-      <p class="kicker">WELCOME BACK</p>
-      <h1>每日一點點，日文進步多一點。</h1>
-      <p class="note">使用獲邀請嘅學習帳戶登入。每位用戶都有獨立進度及私人題庫。</p>
-      <form id="login-form">
-        <label for="login-email">電郵</label>
-        <input id="login-email" type="email" name="email" autocomplete="username" required>
-        <label for="login-password">密碼</label>
-        <input id="login-password" type="password" name="password" autocomplete="current-password" required>
-        <button type="submit">登入讀書貓</button>
-      </form>
-      <p class="note"><a href="./">返回原有私人版</a></p>
-    </section>
-
-    <!-- App: revealed only after authorized membership check. -->
-    <section id="app" hidden>
-      <section class="intro">
-        <p class="kicker">YOUR LEARNING SPACE</p>
-        <h1>慢慢練，日日進步。</h1>
-        <p>按自己嘅日文程度練習、記低錯題，同你嘅讀書貓一齊成長。</p>
-      </section>
-      <div class="bar">
-        <span id="identity" class="pill">學習會員</span>
-        <span id="connectivity" class="pill warm">線上</span>
-        <span id="header-level" class="pill">程度待評估</span>
-        <a id="legacy-link" href="./" hidden>原有私人版</a>
-      </div>
-      <nav class="nav-tabs" aria-label="功能選擇">
-        <button type="button" data-view="practice" class="selected">練習</button>
-        <button type="button" data-view="assessment">程度</button>
-        <button type="button" data-view="banks">題庫</button>
-        <button type="button" data-view="progress">進度</button>
-        <button type="button" data-view="settings">設定</button>
-      </nav>
-      <div id="content"></div>
-    </section>
-  </main>
+  <p>「讀書貓」已統一使用<a href="./">首頁</a>登入。</p>
 </body>
 </html>

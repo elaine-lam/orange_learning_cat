@@ -1,20 +1,21 @@
 /**
- * 讀書貓 service worker · v7.1
+ * 讀書貓 service worker · v7.2
  * Cache static website files only. Never cache authenticated Supabase API data.
  * Both the v6 private page and v7 member page work as offline shells.
  */
 'use strict';
 
-const CACHE = 'reading-cat-shell-7.1-1';
+const CACHE = 'reading-cat-shell-7.2-1';
 const ASSETS = [
   './',
   './index.html',
-  './legacy.css',
-  './legacy.js',
-  './auth.js',
-  './beta.html',
-  './beta.css',
-  './beta.js',
+  './beta.html',           // Old bookmark redirects to index.html.
+  './legacy.html',         // Owner-only original 599-question mode.
+  './assets/css/app.css',
+  './assets/css/legacy.css',
+  './assets/js/app.js',
+  './assets/js/legacy.js',
+  './assets/js/legacy-auth.js',
   './manifest.webmanifest',
   './apple-touch-icon.png',
   './icon-192.png',
@@ -43,7 +44,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
 
   if (event.request.mode === 'navigate') {
-    const offlineFile = url.pathname.endsWith('/beta.html') ? './beta.html' : './index.html';
+    const offlineFile = url.pathname.endsWith('/legacy.html') ? './legacy.html' : './index.html';
     event.respondWith(fetch(event.request)
       .then(response => response.ok ? response : Promise.reject(Error('Unavailable')))
       .catch(() => caches.match(offlineFile)));

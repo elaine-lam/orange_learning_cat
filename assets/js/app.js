@@ -1,22 +1,5 @@
-/**
- * 讀書貓 · v7.1 member application
- *
- * Sections
- * 01 Constants and local state
- * 02 Authenticated Supabase gateway
- * 03 Private account cache and synchronization
- * 04 Common rendering helpers
- * 05 Adaptive practice
- * 06 Learning-level diagnostic (30 questions)
- * 07 Question bank management
- * 08 Progress and member settings
- * 09 Event binding and startup
- *
- * Security model: Only the publishable API key lives here. Supabase validates
- * member session, bank ownership and quiz answers in private database functions.
- */
+/** Auto-built from src/app; edit source modules, not this file. */
 'use strict';
-
 (() => {
   // 01. Constants and local state
   const API_ORIGIN = 'https://jakblehhypdsfvwhqblh.supabase.co';
