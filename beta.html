@@ -1,8 +1,69 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ef"><meta name="application-name" content="讀書貓"><meta name="apple-mobile-web-app-title" content="讀書貓"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="./icon-192.png"><title>讀書貓 · 多用戶測試版</title><style>
-:root{--bg:#f7f5ef;--ink:#214137;--accent:#245b48;--muted:#65736a;--line:#d8ddd3;--paper:#fffefa;--red:#a64036}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Noto Sans TC',sans-serif}main,.auth{width:min(720px,100%);margin:auto;padding:20px 18px 80px}h1{margin:0;font-size:29px}h2{margin:0 0 12px;font-size:21px}h3{font-size:16px;margin:0 0 6px}p{margin:8px 0}.muted,small{color:var(--muted)}.top{display:flex;align-items:center;gap:10px;padding:10px 0 16px}.top img{width:60px;height:60px;object-fit:contain}.top .right{margin-left:auto}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 2px 8px #00000006}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px}.cols .card{margin:0}.btn,button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:white;padding:10px 15px;min-height:42px}.btn.alt,button.alt{background:transparent;color:var(--accent)}button:disabled{opacity:.5;cursor:wait}input,select,textarea{display:block;width:100%;border:1px solid #b9c8bb;border-radius:9px;padding:10px;margin:5px 0 12px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:94px;resize:vertical}label{font-weight:600;font-size:14px}.inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.inline button{flex-shrink:0}.note{font-size:14px;color:var(--muted)}.status{padding:9px 12px;border-radius:9px;background:#e7eee6;margin:10px 0;min-height:20px}.status.warn{background:#fbe8e5;color:#8e372e}.tabs{display:flex;gap:6px;overflow:auto;padding:5px 0}.tabs button{white-space:nowrap;background:transparent;color:var(--accent);border-color:var(--line);padding:8px 12px}.tabs button.selected{background:var(--accent);color:#fff}.bigq{font-size:24px;font-weight:650;white-space:pre-wrap;margin:24px 0}.answer{padding:14px;border-radius:12px;background:#e7eee6;white-space:pre-wrap}.pill{display:inline-block;background:#e7eee6;padding:2px 9px;border-radius:99px;font-size:13px}.danger{border-color:var(--red);color:var(--red)!important}a{color:var(--accent)}[hidden]{display:none!important}@media(prefers-color-scheme:dark){:root{--bg:#18241f;--ink:#e7ede7;--paper:#21312b;--muted:#bbd0c2;--line:#466052;--accent:#a2d2b2}input,textarea,select{background:#243d31;color:var(--ink)}.status,.answer,.pill{background:#345345}button{color:#152e20}}
-</style></head><body><main>
-<header class="top"><img src="./icon-192.png" alt="讀書貓橘貓圖示"><div><h1>讀書貓</h1><small>v7.0 邀請制 · 多用戶測試版</small></div><button id="logout" class="alt right" hidden>登出</button></header>
-<div id="message" role="status" aria-live="polite" class="status" hidden></div>
-<section id="login" class="card"><h2>登入學習帳戶</h2><p class="note">必須由管理員預先加入成員名單。使用 Supabase 已建立嘅電郵及密碼。</p><form id="login-form"><label>電郵<input type="email" name="email" autocomplete="username" required></label><label>密碼<input type="password" name="password" autocomplete="current-password" required></label><button type="submit">登入</button></form><p class="note"><a href="./">返回私人版</a></p></section>
-<section id="app" hidden><div class="inline"><span id="identity" class="pill"></span><span id="connectivity" class="pill"></span><a href="./" id="legacy-link" hidden>原有私人版</a></div><nav class="tabs" aria-label="功能"><button data-view="practice" class="selected">練習</button><button data-view="banks">題庫管理</button><button data-view="progress">進度</button><button data-view="settings">設定</button></nav><div id="content"></div></section>
-</main><script src="./beta.js"></script></body></html>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f4eb">
+  <meta name="application-name" content="讀書貓">
+  <meta name="apple-mobile-web-app-title" content="讀書貓">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="讀書貓：屬於你嘅日文程度、私人題庫同每日練習。">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./beta.css">
+  <title>讀書貓 · 多用戶學習</title>
+  <script defer src="./beta.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="site-header">
+      <a class="brand" href="./beta.html" aria-label="讀書貓首頁">
+        <img src="./icon-192.png" width="68" height="68" alt="讀書貓橘貓圖標">
+        <div><strong>讀書貓</strong><span>NIHONGO · YOUR WAY</span></div>
+      </a>
+      <button id="logout" class="secondary small" hidden>登出</button>
+    </header>
+
+    <div id="message" role="status" aria-live="polite" class="status" hidden></div>
+
+    <!-- Identity: signed-out view. -->
+    <section id="login" class="card">
+      <p class="kicker">WELCOME BACK</p>
+      <h1>每日一點點，日文進步多一點。</h1>
+      <p class="note">使用獲邀請嘅學習帳戶登入。每位用戶都有獨立進度及私人題庫。</p>
+      <form id="login-form">
+        <label for="login-email">電郵</label>
+        <input id="login-email" type="email" name="email" autocomplete="username" required>
+        <label for="login-password">密碼</label>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+        <button type="submit">登入讀書貓</button>
+      </form>
+      <p class="note"><a href="./">返回原有私人版</a></p>
+    </section>
+
+    <!-- App: revealed only after authorized membership check. -->
+    <section id="app" hidden>
+      <section class="intro">
+        <p class="kicker">YOUR LEARNING SPACE</p>
+        <h1>慢慢練，日日進步。</h1>
+        <p>按自己嘅日文程度練習、記低錯題，同你嘅讀書貓一齊成長。</p>
+      </section>
+      <div class="bar">
+        <span id="identity" class="pill">學習會員</span>
+        <span id="connectivity" class="pill warm">線上</span>
+        <span id="header-level" class="pill">程度待評估</span>
+        <a id="legacy-link" href="./" hidden>原有私人版</a>
+      </div>
+      <nav class="nav-tabs" aria-label="功能選擇">
+        <button type="button" data-view="practice" class="selected">練習</button>
+        <button type="button" data-view="assessment">程度</button>
+        <button type="button" data-view="banks">題庫</button>
+        <button type="button" data-view="progress">進度</button>
+        <button type="button" data-view="settings">設定</button>
+      </nav>
+      <div id="content"></div>
+    </section>
+  </main>
+</body>
+</html>
