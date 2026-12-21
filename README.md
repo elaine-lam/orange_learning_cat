@@ -2,7 +2,7 @@
 
 **唯一入口：** https://elaine-lam.github.io/orange_learning_cat/
 
-所有用戶都經 `index.html` 登入，登入後以 Supabase 確認 `owner`／`member` 權限。
+所有用戶都經 `index.html` 登入，登入後以新 Supabase 專案確認 `owner`／`member` 權限。
 管理員可於主介面開啟「我的原有題庫 · 599 題」；呢個係內部 `legacy.html` 功能頁，**不是另一個對外登入入口**。舊連結 `beta.html` 會自動返回首頁。
 
 ## 結構
@@ -49,8 +49,8 @@ orange_learning_cat/
 
 ## 資料保留與權限
 
-- v7 多用戶資料：登入、題庫、每日練習、30 題粗略程度診斷，由 Supabase `nihongo_private` API 控制。
-- 原有 v6 的 599 題及 37 次既有紀錄留喺 owner-only 舊版 RPC 及原 IndexedDB；**未合併、未公開、未搬入共用題庫**。
+- v7 多用戶資料：Supabase Auth 登入、Owner／Member 角色、私人／共用題庫、會員獨立作答紀錄、每日目標及 30 題程度診斷，由 `nihongo_private` 安全 RPC 控制。
+- 原有 v6 的 599 題及匯入的 69 次既有紀錄保留於 Owner 專用題庫／學習紀錄；另外 3 題自訂題目及 8 筆學習筆記亦已獨立保留。**不會公開或加入共用題庫**。
 - `legacy.html` 只是登入後管理員專用嘅內部學習頁，直接猜到網址亦必須通過獨立 Supabase owner 授權。
 - 新版手機端按 user_id 分開儲存；唔建議兩個人共用同一部裝置。
 - `src/app/` 的 N5～N1 是**初步學習估計**，並非 JLPT 官方成績；未評估聽力／口語。
