@@ -35,6 +35,6 @@ The live database migration was applied to the new Tokyo project on 2026-12-21.
 - Owner is bootstrapped from the first confirmed account in the fresh destination project. Future members must first be created and email-confirmed in Supabase Auth, then approved by the owner in app settings.
 
 ## Operational notes
-- Schema changes were applied using Supabase migrations directly to the live project. This repository note records the applied architecture and verification; it is not a replacement for a generated SQL migration export.
+- The SQL migration in `supabase/migrations/202612210001_restore_member_and_owner_learning_apis.sql` records the database objects, data seeding, grants and RPC definitions applied to the live destination project. It is designed to be rerunnable on a fresh destination database containing the imported source tables.
 - Supabase security advisor still reports leaked-password protection disabled. Enable it in Supabase Auth password security settings.
 - RLS-without-policy advisor notices are expected under the RPC-only access model; verify grants and function permissions before adding any direct table access.
