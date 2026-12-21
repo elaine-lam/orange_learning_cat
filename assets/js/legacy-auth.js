@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
-const base='https://jakblehhypdsfvwhqblh.supabase.co', key='sb_publishable_dG6TIJ1mZXtKpauQeQtctA_BLO14UMG', sk='reading-cat-pwa-auth-v1', ownerKey='reading-cat-pwa-local-owner';
+const base='https://xvmkzmoicbscwvawrkpw.supabase.co', key='sb_publishable_2Bvr9cfgKrSHZ11YLyrNAA_WYAESI0c', sk='reading-cat-pwa-auth-v2', ownerKey='reading-cat-pwa-local-owner';
 let session=null,ready=false,refreshing=null;
 const read=()=>{try{return JSON.parse(localStorage.getItem(sk))}catch(e){return null}};
 function remember(s){session={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+s.expires_in,user_id:s.user?.id||s.user_id||session?.user_id};if(!session.user_id||!session.access_token||!session.refresh_token)throw Error('Invalid login response');localStorage.setItem(sk,JSON.stringify(session));}

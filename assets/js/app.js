@@ -2,9 +2,9 @@
 'use strict';
 (() => {
   // 01. Constants and local state
-  const API_ORIGIN = 'https://jakblehhypdsfvwhqblh.supabase.co';
-  const PUBLIC_KEY = 'sb_publishable_dG6TIJ1mZXtKpauQeQtctA_BLO14UMG';
-  const AUTH_KEY = 'reading-cat-pwa-auth-v1';
+  const API_ORIGIN = 'https://xvmkzmoicbscwvawrkpw.supabase.co';
+  const PUBLIC_KEY = 'sb_publishable_2Bvr9cfgKrSHZ11YLyrNAA_WYAESI0c';
+  const AUTH_KEY = 'reading-cat-pwa-auth-v2';
   const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1'];
   const SKILLS = { vocabulary: '詞彙', grammar: '文法', reading: '閱讀' };
   const $ = id => document.getElementById(id);
