@@ -33,6 +33,7 @@ orange_learning_cat/
 │   ├── 08-progress-settings.js # 進度、管理員邀請、設定
 │   └── 09-startup.js           # 事件綁定、啟動
 ├── scripts/build.mjs          # 組合 src/app 成 assets/js/app.js
+├── supabase/                   # 新 Supabase 架構及 SQL migration
 ├── package.json               # npm build/check（無外部依賴）
 ├── icon-192.png               # 主畫面及 PWA icon
 ├── icon-512.png
