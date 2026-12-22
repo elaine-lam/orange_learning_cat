@@ -5,7 +5,7 @@ The live database migration was applied to the new Tokyo project on 2026-12-21.
 ## Project target
 - Supabase project ref: `xvmkzmoicbscwvawrkpw`
 - API origin: `https://xvmkzmoicbscwvawrkpw.supabase.co`
-- Browser key: publishable key only (stored in `src/app/01-state.js` and `assets/js/legacy-auth.js`).
+- Browser key: publishable key only (stored in `src/config.js` and `assets/js/legacy-auth.js`).
 
 ## Data retained
 - Original question bank: 599 enabled questions, private to the seeded owner.
@@ -38,3 +38,10 @@ The live database migration was applied to the new Tokyo project on 2026-12-21.
 - The SQL migration in `supabase/migrations/202612210001_restore_member_and_owner_learning_apis.sql` records the database objects, data seeding, grants and RPC definitions applied to the live destination project. It is designed to be rerunnable on a fresh destination database containing the imported source tables.
 - Supabase security advisor still reports leaked-password protection disabled. Enable it in Supabase Auth password security settings.
 - RLS-without-policy advisor notices are expected under the RPC-only access model; verify grants and function permissions before adding any direct table access.
+
+## Migration 202612210002: v6 feature parity (applied 2026-12-22 as `v6_feature_parity`)
+- Adds `options`, `explanation` and `category` to `bank_questions` and backfills the owner's original bank from `public.questions`.
+- Copies v6-page answers (`legacy_pwa_events`) into `member_attempts`. The copy is one-way; re-run the file to bring over newer v6 answers.
+- Updates `member_api`: `questions` returns the new fields and `put_questions` accepts `options` and `explanation`.
+- Result on the live project: 599 questions with a category and explanation, 592 with wrong options; `member_attempts` unchanged at 77.
+- Safe to re-run, but it overwrites options, explanations and categories of the original bank with the values in `public.questions`.

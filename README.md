@@ -5,48 +5,51 @@
 所有用戶都經 `index.html` 登入，登入後以新 Supabase 專案確認 `owner`／`member` 權限。
 管理員可於主介面開啟「我的原有題庫 · 599 題」；呢個係內部 `legacy.html` 功能頁，**不是另一個對外登入入口**。舊連結 `beta.html` 會自動返回首頁。
 
+## 功能
+
+- **練習**：混合／分類／詞彙字卡／到期重溫／答錯重做；5、10、20、50、自訂或無限題數；可暫停及繼續。
+- **作答**：自行輸入（詞彙自動核對，唔識可出提示選項）、選擇題、字卡、造句自評；支援日語朗讀。
+- **錯題**：間隔重溫（答啱後 1／3／7／14／30 日），按題庫列出錯題及到期題目。
+- **題庫**：搜尋及分頁瀏覽（每頁題數可選）、私人／共用題庫、批量加題（可附解說及錯誤選項）。
+- **程度及進度**：30 題診斷、分類掌握情況、每日紀錄、JSON 匯出／匯入。
+
 ## 結構
+
+原生 ES modules，冇 build step、冇第三方依賴。GitHub Pages 直接提供 `src/`。
 
 ```text
 orange_learning_cat/
-├── index.html                   # 唯一公開入口：精簡 HTML 骨架
-├── legacy.html                  # 管理員內部：原有 599 題、既有紀錄
-├── beta.html                    # 舊連結轉址至首頁
-├── manifest.webmanifest        # PWA 設定／安裝主畫面
-├── sw.js                       # Service Worker：離線靜態資源
-├── assets/
-│   ├── css/
-│   │   ├── app.css             # 主要畫面設計
-│   │   └── legacy.css          # 原有私人練習畫面
-│   └── js/
-│       ├── app.js              # 自動編譯的前端主程式（請勿直接編輯）
-│       ├── legacy-auth.js      # 管理員專用舊同步驗證
-│       └── legacy.js           # 原有 599 題練習／IndexedDB／同步
-├── src/app/
-│   ├── 01-state.js             # 狀態、分類及資料結構
-│   ├── 02-auth.js              # Supabase 登入及權限
-│   ├── 03-sync.js              # 按帳戶隔離的同步／離線資料
-│   ├── 04-ui.js                # 通用畫面及元件
-│   ├── 05-practice.js          # 練習及推薦次序
-│   ├── 06-diagnostic.js        # N5～N1 初步程度診斷
-│   ├── 07-banks.js             # 私人／共用題庫管理
-│   ├── 08-progress-settings.js # 進度、管理員邀請、設定
-│   └── 09-startup.js           # 事件綁定、啟動
-├── scripts/build.mjs          # 組合 src/app 成 assets/js/app.js
-├── supabase/                   # 新 Supabase 架構及 SQL migration
-├── package.json               # npm build/check（無外部依賴）
-├── icon-192.png               # 主畫面及 PWA icon
-├── icon-512.png
-└── apple-touch-icon.png
+├── index.html            # 唯一公開入口
+├── legacy.html           # 管理員內部：v6 原有版本（assets/js/legacy*.js）
+├── beta.html             # 舊連結轉址至首頁
+├── sw.js                 # Service Worker：離線靜態資源
+├── assets/css/           # app.css（主畫面）、legacy.css
+├── src/
+│   ├── main.js           # 入口
+│   ├── app.js            # 組裝：註冊畫面、全域事件、還原登入
+│   ├── config.js         # 常數及 Supabase 公開設定
+│   ├── domain/           # 純邏輯（可單元測試）：題目、重溫排程、答案核對、練習流程、匯入
+│   ├── core/             # 狀態及快取、Supabase、同步、練習生命週期、路由
+│   ├── ui/               # DOM 工具、共用元件、頁首、朗讀
+│   └── views/            # 每個畫面一個檔案
+├── tests/                # node --test
+├── scripts/serve.mjs     # 本機開發伺服器
+└── supabase/             # 資料庫架構及 SQL migrations
 ```
+
+依賴方向：`views → core → domain`，`ui` 提供畫面工具。`domain/` 只可以 import `config.js` 同其他 domain 檔案（有測試把關）。
 
 ## 開發方式
 
-1. 要修改 UI，編輯 `index.html`（結構）或 `assets/css/app.css`（外觀）。
-2. 要修改練習、登入、程度、題庫，直接編輯 `src/app/` 對應嘅檔案。
-3. 發佈 JS 修改之前，執行 `npm run build`，再執行 `npm run check`；提交 `src/app/` 及重新生成嘅 `assets/js/app.js`。
-4. 更新靜態檔案時，同步提高 `sw.js` cache version，避免 iPhone 繼續顯示舊版。
+1. `npm start`，開 `http://127.0.0.1:8080/`（ES modules 唔可以直接用 `file://` 開）。
+2. 邏輯改 `src/domain/`，畫面改 `src/views/`，外觀改 `assets/css/app.css`。
+3. 提交前執行 `npm run check`（語法檢查及測試）。
+4. 新增或改名 `src/` 檔案要更新 `sw.js` 嘅 `ASSETS`（有測試把關）；任何靜態檔案更新都要提高 cache version。
 5. 使用者只需書籤／加入主畫面一次：`https://elaine-lam.github.io/orange_learning_cat/`。
+
+## 資料庫更新
+
+`supabase/migrations/202612210002_v6_feature_parity.sql` 已於 2026-12-22 喺正式專案執行，補回原有題庫嘅選項、解說及 v6 分類。詳情見 [supabase/README.md](supabase/README.md)。
 
 ## 資料保留與權限
 
@@ -54,7 +57,7 @@ orange_learning_cat/
 - 原有 v6 的 599 題及匯入的 69 次既有紀錄保留於 Owner 專用題庫／學習紀錄；另外 3 題自訂題目及 8 筆學習筆記亦已獨立保留。**不會公開或加入共用題庫**。
 - `legacy.html` 只是登入後管理員專用嘅內部學習頁，直接猜到網址亦必須通過獨立 Supabase owner 授權。
 - 新版手機端按 user_id 分開儲存；唔建議兩個人共用同一部裝置。
-- `src/app/` 的 N5～N1 是**初步學習估計**，並非 JLPT 官方成績；未評估聽力／口語。
+- App 內的 N5～N1 是**初步學習估計**，並非 JLPT 官方成績；未評估聽力／口語。
 - 靜態程式只使用 Supabase publishable key；**切勿將 secret/service_role、密碼或私有題庫提交 GitHub**。
 - 取消分享未能抹除別人之前已下載到裝置快取嘅題目。
 
@@ -63,4 +66,5 @@ orange_learning_cat/
 - 用 owner 登入首頁 → 主練習 → 點「我的原有題庫」→ 舊進度存在 → 返回首頁。
 - 用 member 登入同一首頁 → 不顯示原有題庫入口 → 私人題庫不可被他人讀取。
 - 題目新增、程度診斷、離線答題及重連同步仍可運作。
+- 選擇題、字卡、錯題重溫、暫停／繼續、匯入 v6 備份都正常。
 - 舊 `beta.html` 書籤會轉址到唯一首頁；主畫面 icon、PWA manifest 不變。

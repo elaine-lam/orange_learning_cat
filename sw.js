@@ -1,11 +1,11 @@
 /**
- * 讀書貓 service worker · v7.3
+ * 讀書貓 service worker · v7.4
  * Cache static website files only. Never cache authenticated Supabase API data.
  * Both the v6 private page and v7 member page work as offline shells.
  */
 'use strict';
 
-const CACHE = 'reading-cat-shell-7.3-1';
+const CACHE = 'reading-cat-shell-7.4-1';
 const ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,35 @@ const ASSETS = [
   './legacy.html',         // Owner-only original 599-question mode.
   './assets/css/app.css',
   './assets/css/legacy.css',
-  './assets/js/app.js',
+  './src/app.js',
+  './src/config.js',
+  './src/core/practice.js',
+  './src/core/router.js',
+  './src/core/store.js',
+  './src/core/supabase.js',
+  './src/core/sync.js',
+  './src/domain/answers.js',
+  './src/domain/imports.js',
+  './src/domain/paging.js',
+  './src/domain/questions.js',
+  './src/domain/schedule.js',
+  './src/domain/session.js',
+  './src/main.js',
+  './src/ui/components.js',
+  './src/ui/dom.js',
+  './src/ui/shell.js',
+  './src/ui/speech.js',
+  './src/views/assessment.js',
+  './src/views/bank-library.js',
+  './src/views/bank-manage.js',
+  './src/views/banks.js',
+  './src/views/practice-home.js',
+  './src/views/progress.js',
+  './src/views/quiz-steps.js',
+  './src/views/quiz.js',
+  './src/views/review.js',
+  './src/views/settings.js',
+  './src/views/widgets.js',
   './assets/js/legacy.js',
   './assets/js/legacy-auth.js',
   './manifest.webmanifest',
@@ -24,7 +52,7 @@ const ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
-    .then(cache => cache.addAll(ASSETS))
+    .then(cache => cache.addAll(ASSETS.map(path => new Request(path, { cache: 'reload' }))))
     .then(() => self.skipWaiting()));
 });
 

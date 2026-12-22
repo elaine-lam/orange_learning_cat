@@ -1,7 +1,7 @@
 /**
  * 讀書貓 · v6 私人版練習邏輯
  * 原有 599 題、答題流程、IndexedDB 儲存及 Supabase 同步維持不變。
- * 多用戶版喺 assets/js/app.js，請勿將此檔的私人同步 API 改成公共讀取。
+ * 多用戶版喺 src/，請勿將此檔的私人同步 API 改成公共讀取。
  */
 'use strict';
 
