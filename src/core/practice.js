@@ -1,6 +1,6 @@
 // Practice session lifecycle: connects the pure session rules to state, sync and navigation.
 import { orderQuestions, shuffle, todayKey } from '../domain/schedule.js';
-import { buildAttempt, createSession, currentQuestionOf, freshStep } from '../domain/session.js';
+import { buildAttempt, createSession, currentQuestionOf, freshStep, needsOptions } from '../domain/session.js';
 import { choicesFor } from '../domain/questions.js';
 import { message } from '../ui/dom.js';
 import { app, currentBank, desiredLevel, questionsOf, recordsFor, saveCache } from './store.js';
@@ -38,7 +38,7 @@ export function sessionQuestion() {
   const practice = app.data.practice;
   const question = currentQuestionOf(practice, questionsOf(practice.bank),
     exclude => orderedIds(practice.bank, practice.mode, exclude));
-  if (question && !practice.opts) practice.opts = shuffle(choicesFor(question));
+  if (question && needsOptions(practice, question)) practice.opts = shuffle(choicesFor(question));
   return question;
 }
 

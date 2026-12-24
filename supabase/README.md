@@ -45,3 +45,4 @@ The live database migration was applied to the new Tokyo project on 2026-12-21.
 - Updates `member_api`: `questions` returns the new fields and `put_questions` accepts `options` and `explanation`.
 - Result on the live project: 599 questions with a category and explanation, 592 with wrong options; `member_attempts` unchanged at 77.
 - Safe to re-run, but it overwrites options, explanations and categories of the original bank with the values in `public.questions`.
+- Question edits made in the app change `bank_questions` only. The v6 page reads `public.questions` and keeps showing the original text; re-running this file would overwrite edited options and explanations of the original bank.

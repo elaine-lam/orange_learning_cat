@@ -1,5 +1,5 @@
 // Authenticated Supabase gateway: sign-in, token refresh and the member RPC.
-import { API_ORIGIN, AUTH_KEY, PUBLIC_KEY } from '../config.js';
+import { API_ORIGIN, AUTH_KEY, PUBLIC_KEY, REQUEST_TIMEOUT } from '../config.js';
 import { app } from './store.js';
 
 let tokenRefresh = null;
@@ -26,6 +26,13 @@ export function clearSession() {
   app.session = null;
 }
 
+// status 0 = no usable reply. `temporary` errors can be retried; the account itself is fine.
+// `detail` keeps the server's own wording, which `text` may replace for the learner.
+const requestError = (text, status = 0, detail = '') => Object.assign(Error(text), {
+  status, detail, temporary: status === 0 || status === 429 || status >= 500
+});
+const unreachable = () => requestError('連唔到伺服器，請檢查網絡');
+
 async function request(path, payload, bearerToken) {
   const response = await fetch(API_ORIGIN + path, {
     method: 'POST',
@@ -35,16 +42,19 @@ async function request(path, payload, bearerToken) {
       ...(bearerToken ? { Authorization: `Bearer ${bearerToken}` } : {})
     },
     body: JSON.stringify(payload),
-    cache: 'no-store'
+    cache: 'no-store',
+    signal: AbortSignal.timeout?.(REQUEST_TIMEOUT)
+  }).catch(() => { throw unreachable(); });
+  const body = await response.json().catch(() => {
+    if (response.ok) throw unreachable(); // cut off half-way: must not pass for empty data
+    return {};
   });
-  const body = await response.json().catch(() => ({}));
   if (!response.ok) {
+    const detail = String(body.message || body.error || '');
     const text = response.status === 401 || response.status === 403
       ? '帳戶未獲邀請，或者登入已失效'
-      : (body.message || body.error || '連線失敗') + ` (${response.status})`;
-    const error = Error(text);
-    error.status = response.status;
-    throw error;
+      : `${detail || '連線失敗'} (${response.status})`;
+    throw requestError(text, response.status, detail);
   }
   return body;
 }

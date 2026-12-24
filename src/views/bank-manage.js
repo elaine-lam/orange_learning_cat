@@ -1,14 +1,15 @@
 // Create, share and fill private question banks.
 import { LEVELS } from '../config.js';
 import { parseQuestionLines } from '../domain/imports.js';
-import { app, selectBank } from '../core/store.js';
+import { app, emptyBulkDraft, selectBank } from '../core/store.js';
 import { api } from '../core/supabase.js';
-import { refresh } from '../core/sync.js';
+import { refresh, saveQuestions } from '../core/sync.js';
 import { navigate, render } from '../core/router.js';
 import { dropdownOptions, pageHead, section } from '../ui/components.js';
 import { $, action, html, message } from '../ui/dom.js';
 
 export function renderBankManage(container, switcher) {
+  const draft = app.bulkDraft;
   const base = pageHead('管理題庫', '建立新題庫時預設為私人，只有你可以修改內容。手動分享後先會畀其他會員閱讀。')
     + switcher + section(`
     <h2>建立新題庫</h2>
@@ -40,14 +41,14 @@ export function renderBankManage(container, switcher) {
             <div><label for="new-level">題目 JLPT 程度</label>
               <select id="new-level" name="level">${dropdownOptions([
                 ['unrated', '待分級'], ...LEVELS.map(level => [level, level])
-              ], 'unrated')}</select></div>
+              ], draft.level)}</select></div>
             <div><label for="new-skill">學習範疇</label>
               <select id="new-skill" name="skill">${dropdownOptions([
                 ['vocabulary', '詞彙'], ['grammar', '文法'], ['reading', '閱讀']
-              ], 'vocabulary')}</select></div>
+              ], draft.skill)}</select></div>
           </div>
           <label for="bulk">題目及答案</label>
-          <textarea id="bulk" required placeholder="おはよう\t早晨&#10;ありがとうございます\t多謝\t較有禮貌\t再見\t對不起\t晚安"></textarea>
+          <textarea id="bulk" name="text" required placeholder="おはよう\t早晨&#10;ありがとうございます\t多謝\t較有禮貌\t再見\t對不起\t晚安">${html(draft.text)}</textarea>
           <button type="submit" class="wide">加入題目</button>
         </form>` : ''}
     `);
@@ -83,11 +84,14 @@ export function renderBankManage(container, switcher) {
       action(async () => {
         await api('visibility', { bank: bank.id, visibility: shared ? 'private' : 'shared' });
         await refresh();
+        render();
       }, '分享設定已更新');
     };
   });
 
   const form = $('add-questions');
+  // Kept outside the page, so a redraw or another tab never loses a long pasted list.
+  if (form) form.oninput = () => { app.bulkDraft = Object.fromEntries(new FormData(form)); };
   if (form) form.onsubmit = event => {
     event.preventDefault();
     if (!navigator.onLine) return message('新增題目需要連線', true);
@@ -105,8 +109,9 @@ export function renderBankManage(container, switcher) {
       return message('每行必須以 Tab 分隔問題同參考答案', true);
     }
     action(async () => {
-      await api('put_questions', { bank: app.data.selected, questions });
-      await refresh();
+      await saveQuestions(app.data.selected, questions);
+      app.bulkDraft = emptyBulkDraft();
+      render();
     }, '題目已加入');
   };
 }

@@ -25,6 +25,25 @@ export function choicesFor(question) {
 // Choices are trimmed, so compare them with the trimmed answer.
 export const isAnswer = (question, choice) => choice === String(question.answer ?? '').trim();
 
+// The question with edited form fields, in the shape put_questions expects.
+// Null when the prompt or answer is blank.
+export function editedQuestion(question, fields) {
+  const text = value => String(value ?? '').trim();
+  const prompt = text(fields.prompt);
+  const answer = text(fields.answer);
+  if (!prompt || !answer) return null;
+  const wrong = new Set((fields.options || []).map(text).filter(option => option && option !== answer));
+  return {
+    ...question,
+    prompt,
+    answer,
+    explanation: text(fields.explanation) || null,
+    options: [...wrong].slice(0, 3),
+    level: LEVELS.includes(fields.level) ? fields.level : null,
+    skill: fields.skill in SKILLS ? fields.skill : question.skill || null
+  };
+}
+
 // Categories that actually occur in a list of questions, in display order.
 export function presentCategories(questions) {
   const used = new Set(questions.map(categoryOf));

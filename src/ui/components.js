@@ -45,10 +45,11 @@ export function dropdownOptions(values, selectedValue) {
 export const explanationBlock = question => explanationOf(question)
   ? `<p class="explain">${html(explanationOf(question))}</p>` : '';
 
-export function questionEntry(question, record) {
-  return `<details class="entry"><summary>
+// `controls` is extra markup below the answer, e.g. an edit button.
+export function questionEntry(question, record, controls = '') {
+  return `<details class="entry" data-question="${html(question.id)}"><summary>
       <span class="tag">${html(categoryText(categoryOf(question)))}</span>${question.level ? `<span class="tag">${html(question.level)}</span>` : ''}
       <strong>${html(question.prompt)}</strong>
       <small class="muted">${record ? `重溫 ${html(record.due)} · 答對 ${record.c}/${record.n}` : '未練習'}</small>
-    </summary><p><b>${html(question.answer)}</b></p>${explanationBlock(question)}</details>`;
+    </summary><div class="entry-body"><p><b>${html(question.answer)}</b></p>${explanationBlock(question)}${controls}</div></details>`;
 }

@@ -15,5 +15,8 @@ export const COUNT_CHOICES = [
 ];
 // Questions shown per page in the library.
 export const PAGE_SIZES = [['10', '10 題'], ['20', '20 題'], ['50', '50 題'], ['100', '100 題'], ['all', '全部']];
+// How long cached questions are used before a background sync downloads them again.
+export const QUESTIONS_MAX_AGE = 60 * 60 * 1000;
+export const REQUEST_TIMEOUT = 30 * 1000;
 // Days until the next review after 1, 2, 3, 4, 5+ correct answers in a row (same as v6).
 export const REVIEW_INTERVALS = [1, 3, 7, 14, 30];

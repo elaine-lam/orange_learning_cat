@@ -2,9 +2,10 @@
 import { PAGE_SIZES } from '../config.js';
 import { paginate } from '../domain/paging.js';
 import { categoryOf, categoryText, explanationOf, presentCategories } from '../domain/questions.js';
-import { app, currentQuestions, recordsFor, saveCache } from '../core/store.js';
+import { app, currentBank, currentQuestions, recordsFor, saveCache } from '../core/store.js';
 import { dropdownOptions, pageHead, questionEntry, section } from '../ui/components.js';
 import { $, html, onClick } from '../ui/dom.js';
+import { bindQuestionEditor, discardEdits, editButton } from './question-editor.js';
 import { bankSelector, bindBankSelector } from './widgets.js';
 
 function matchingQuestions() {
@@ -24,6 +25,9 @@ function pager({ page, pages }) {
   </nav>`;
 }
 
+const entryMarkup = (question, records = recordsFor()) =>
+  questionEntry(question, records.get(question.id), currentBank()?.mine ? editButton() : '');
+
 // Only the list is redrawn while typing, so the search box keeps focus.
 function renderList() {
   const records = recordsFor();
@@ -32,7 +36,7 @@ function renderList() {
   app.libraryPage = view.page;
   $('library-count').textContent = list.length ? `第 ${view.from}–${view.to} 題，共 ${list.length} 題` : '共 0 題';
   $('library-list').innerHTML = view.items.length
-    ? view.items.map(question => questionEntry(question, records.get(question.id))).join('')
+    ? view.items.map(question => entryMarkup(question, records)).join('')
     : '<p class="muted">找不到符合內容。</p>';
   $('library-pager').innerHTML = pager(view);
 
@@ -43,6 +47,10 @@ function renderList() {
 }
 
 function goToPage(page) {
+  if (!discardEdits($('library-list'))) {
+    $('page-select').value = String(app.libraryPage);
+    return;
+  }
   app.libraryPage = page;
   renderList();
   $('library-bar').scrollIntoView({ block: 'start' });
@@ -77,5 +85,6 @@ export function renderLibrary(container, switcher) {
   $('library-search').oninput = event => { app.librarySearch = event.target.value; restartList(); };
   $('library-filter').onchange = event => { app.libraryFilter = event.target.value; restartList(); };
   $('page-size').onchange = event => { app.data.prefs.pageSize = event.target.value; saveCache(); restartList(); };
+  bindQuestionEditor($('library-list'), question => entryMarkup(question));
   renderList();
 }

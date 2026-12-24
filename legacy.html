@@ -33,7 +33,8 @@
       <input id="login-email" name="email" type="email" autocomplete="username" required>
       <label for="login-password">密碼</label>
       <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-      <button type="submit" class="btn wide">登入</button>
+      <!-- Enabled by legacy-auth.js: submitting earlier would put the password in the page address. -->
+      <button type="submit" class="btn wide" disabled>登入</button>
     </form>
     <p id="login-message" role="status" aria-live="polite"></p>
     <p class="beta-link"><a href="./">返回讀書貓首頁</a></p>

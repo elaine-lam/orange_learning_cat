@@ -19,4 +19,9 @@ export function showShell() {
   $('legacy-link').hidden = app.data.profile?.role !== 'owner';
 }
 
-export const showLogin = () => { $('login').hidden = false; };
+// Also closes an account that was opened from the cache before the server refused it.
+export function showLogin() {
+  $('app').hidden = true;
+  $('content').innerHTML = '';
+  $('login').hidden = false;
+}

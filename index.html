@@ -55,7 +55,8 @@
         <input id="login-email" type="email" name="email" autocomplete="username" required>
         <label for="login-password">密碼</label>
         <input id="login-password" type="password" name="password" autocomplete="current-password" required>
-        <button type="submit">登入讀書貓</button>
+        <!-- Enabled by src/app.js: submitting earlier would put the password in the page address. -->
+        <button type="submit" disabled>登入讀書貓</button>
       </form>
       <p class="notice">邀請制 · 所有帳戶由同一入口登入，個人學習資料互相隔離。</p>
     </section>

@@ -52,7 +52,9 @@ export function renderSettings(container) {
 
   $('clear-device').onclick = () => {
     if (app.data.pending.length) return message('仲有未同步答題，請先完成同步', true);
-    if (confirm('確定刪除此帳戶嘅本機快取？雲端資料唔會刪除。')) {
+    const refused = app.data.rejected.length;
+    const warning = refused ? `\n\n有 ${refused} 題未能上傳嘅答案只存在呢部裝置，會一併刪除。` : '';
+    if (confirm(`確定刪除此帳戶嘅本機快取？雲端資料唔會刪除。${warning}`)) {
       localStorage.removeItem(cacheKey());
       app.data = emptyData();
       location.reload();

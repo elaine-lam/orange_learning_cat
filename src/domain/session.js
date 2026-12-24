@@ -1,6 +1,6 @@
 // State transitions of one practice session. Pure: the session object is plain data
 // so it can be cached and resumed.
-import { isSentence, canHint } from './questions.js';
+import { canHint, choicesFor, isSentence } from './questions.js';
 
 // Per-question step state; reset whenever the session moves to the next question.
 export function freshStep() {
@@ -42,8 +42,17 @@ export function currentQuestionOf(practice, questions, order) {
     const question = byId.get(practice.qs[practice.i]);
     if (question) return question;
     practice.i++;
+    Object.assign(practice, freshStep()); // don't carry the removed question's answer over
   }
   return null;
+}
+
+// Options are shuffled once per question, and again if it was edited before being answered.
+export function needsOptions(practice, question) {
+  if (!practice.opts) return true;
+  if (practice.chosen !== null || practice.hintPick !== null) return false;
+  const choices = choicesFor(question);
+  return choices.length !== practice.opts.length || choices.some(choice => !practice.opts.includes(choice));
 }
 
 // A missed or skipped recall goes to the option hint when there is one, else to comparison.

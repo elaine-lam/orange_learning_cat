@@ -26,11 +26,12 @@ function bindLogin() {
       message('已登入');
     } catch (error) {
       message(error.message, true);
-      clearSession();
+      if (!error.temporary) clearSession();
     } finally {
       button.disabled = false;
     }
   };
+  $('login-form').querySelector('[type=submit]').disabled = false;
   $('logout').onclick = () => {
     if (!confirm('登出？未同步嘅答案仍會留喺呢部裝置。')) return;
     clearSession();

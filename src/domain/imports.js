@@ -7,7 +7,7 @@ const isValidEvent = raw => raw
   && typeof raw.ok === 'boolean';
 
 // Events are only accepted for questions that exist in a bank this account can use; otherwise
-// the server would reject them and block the sync queue. v6 backups have no bank id, so each
+// the server would refuse them. v6 backups have no bank id, so each
 // event is matched to the bank that contains its question.
 export function planImport(events, { banks, questions, known }) {
   const find = (bankId, qid) => (questions[bankId] || []).find(question => question.id === qid);

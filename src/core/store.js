@@ -6,8 +6,10 @@ export const emptyData = () => ({
   profile: null,
   banks: [],
   questions: {},
+  questionsAt: {}, // bank id -> time of the last question download
   attempts: [],
-  pending: [],
+  pending: [],     // answers waiting for upload
+  rejected: [],    // answers the server refused; kept on this device
   cursor: 0,
   verified: false,
   selected: null,
@@ -20,6 +22,8 @@ export const emptyData = () => ({
   prefs: { mode: 'daily', count: '10', custom: 30, wordMode: 'type', pageSize: '20' }
 });
 
+export const emptyBulkDraft = () => ({ text: '', level: 'unrated', skill: 'vocabulary' });
+
 export const app = {
   session: null,     // Supabase auth session
   data: emptyData(), // cached per account
@@ -28,7 +32,8 @@ export const app = {
   bankPanel: 'browse',
   librarySearch: '',
   libraryFilter: 'all',
-  libraryPage: 1
+  libraryPage: 1,
+  bulkDraft: emptyBulkDraft() // unsent text of the bulk-add form
 };
 
 export const cacheKey = () => `reading-cat-v7-data-${app.session.user_id}`;
