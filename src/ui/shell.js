@@ -16,7 +16,6 @@ export function showShell() {
   $('app').hidden = false;
   $('logout').hidden = false;
   $('identity').textContent = app.data.profile?.role === 'owner' ? '管理員' : '學習會員';
-  $('legacy-link').hidden = app.data.profile?.role !== 'owner';
 }
 
 // Also closes an account that was opened from the cache before the server refused it.

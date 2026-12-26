@@ -3,7 +3,7 @@
 **唯一入口：** https://elaine-lam.github.io/orange_learning_cat/
 
 所有用戶都經 `index.html` 登入，登入後以新 Supabase 專案確認 `owner`／`member` 權限。
-管理員可於主介面開啟「我的原有題庫 · 599 題」；呢個係內部 `legacy.html` 功能頁，**不是另一個對外登入入口**。舊連結 `beta.html` 會自動返回首頁。
+v7.6.2 起主介面移除舊版練習入口。所有學習使用現行題庫；舊 `legacy.html` 檔案僅保留作相容及回退，不再於主介面連結。舊連結 `beta.html` 會自動返回首頁。
 
 ## 功能
 
@@ -59,7 +59,7 @@ orange_learning_cat/
 
 - v7 多用戶資料：Supabase Auth 登入、Owner／Member 角色、私人／共用題庫、會員獨立作答紀錄、每日目標及 30 題程度診斷，由 `nihongo_private` 安全 RPC 控制。
 - 原有 v6 的 599 題及匯入的 69 次既有紀錄保留於 Owner 專用題庫／學習紀錄；另外 3 題自訂題目及 8 筆學習筆記亦已獨立保留。**不會公開或加入共用題庫**。
-- `legacy.html` 只是登入後管理員專用嘅內部學習頁，直接猜到網址亦必須通過獨立 Supabase owner 授權。
+- 歷史 `legacy.html` 不再有主介面入口；直接存取仍須通過獨立 Supabase owner 授權。
 - 新版手機端按 user_id 分開儲存；唔建議兩個人共用同一部裝置。
 - App 內的 N5～N1 是**初步學習估計**，並非 JLPT 官方成績；未評估聽力／口語。
 - 靜態程式只使用 Supabase publishable key；**切勿將 secret/service_role、密碼或私有題庫提交 GitHub**。
@@ -67,8 +67,8 @@ orange_learning_cat/
 
 ## 發佈檢查
 
-- 用 owner 登入首頁 → 主練習 → 點「我的原有題庫」→ 舊進度存在 → 返回首頁。
-- 用 member 登入同一首頁 → 不顯示原有題庫入口 → 私人題庫不可被他人讀取。
+- 用 owner 登入首頁 → 主練習及題庫正常、現行私人題目與紀錄存在、頁首無舊版入口。
+- 用 member 登入同一首頁 → 頁首無舊版入口 → 管理員私人題庫不可被他人讀取。
 - 題目新增、程度診斷、離線答題及重連同步仍可運作。
 - 選擇題、字卡、錯題重溫、暫停／繼續、匯入 v6 備份都正常。
 - 舊 `beta.html` 書籤會轉址到唯一首頁；主畫面 icon、PWA manifest 不變。
