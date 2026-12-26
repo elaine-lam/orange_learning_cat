@@ -7,7 +7,8 @@ export const emptyData = () => ({
   banks: [],
   questions: {},
   questionsAt: {}, // bank id -> time of the last question download
-  attempts: [],
+  attempts: [],    // scored attempts only
+  reviews: [],     // ungraded or reviewed sentence submissions
   pending: [],     // answers waiting for upload
   rejected: [],    // answers the server refused; kept on this device
   cursor: 0,
@@ -78,8 +79,12 @@ export function desiredLevel() {
 export function todaySummary() {
   const day = todayKey();
   const attempts = app.data.attempts.filter(attempt => attempt.day === day);
+  const scoredIds = new Set(app.data.attempts.map(attempt => attempt.id));
+  const waiting = app.data.reviews.filter(review => review.day === day && !review.verdict && !scoredIds.has(review.id)).length;
   return {
-    count: attempts.length,
+    count: attempts.length + waiting,
+    graded: attempts.length,
+    waiting,
     correct: attempts.filter(attempt => attempt.ok).length,
     goal: Number(app.data.profile?.daily_goal) || 10
   };

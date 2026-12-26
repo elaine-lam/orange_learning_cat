@@ -77,12 +77,12 @@ const recallStages = {
         ? '比較意思、助詞、文法及語氣。參考句唔係唯一正確講法。'
         : '未完全匹配可能係同義詞或其他合理寫法；請按最初輸入自評，而唔係睇提示之後嘅答案。'}</p>`,
       actions: `<div class="row"><button type="button" class="secondary" id="recall-wrong">需要重溫</button>
-        <button type="button" id="recall-right" ${practice.typed.trim() ? '' : 'disabled'}>${sentence ? '意思及語法正確' : '原答案亦正確'}</button></div>`
+        <button type="button" id="recall-right" ${practice.typed.trim() ? '' : 'disabled'}>${sentence ? '意思及語法正確' : '原答案亦正確'}</button></div>${sentence ? `<button type="button" id="recall-pending" class="secondary wide" ${practice.typed.trim() ? '' : 'disabled'}>唔確定，交畀 AI 分析</button><p class="muted">先儲存原句，稍後批改；未評估唔計入正確率或錯題。</p>` : ''}`
     };
   },
 
   done(practice, question) {
-    const result = practice.chosen === '__recall_ok' ? '已記錄：正確（或自評正確）' : '已記錄：需要重溫';
+    const result = practice.chosen === '__recall_pending' ? '已加入待評估，稍後同步及批改' : practice.chosen === '__recall_ok' ? '已記錄：正確（或自評正確）' : '已記錄：需要重溫';
     return { panel: `<p class="muted">${result}</p>${comparison(practice, question)}`, actions: NEXT_BUTTON };
   }
 };

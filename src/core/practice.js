@@ -46,6 +46,7 @@ export function recordAnswer(question, correct, style) {
   const practice = app.data.practice;
   practice.done++;
   practice.correct += correct ? 1 : 0;
+  if (correct === null) practice.pendingReview = (practice.pendingReview || 0) + 1;
   queueAttempts([buildAttempt({
     practice, question, correct, style,
     id: `ev-${crypto.randomUUID()}`, at: new Date().toISOString(), day: todayKey()

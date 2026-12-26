@@ -13,7 +13,7 @@ export function createSession({ bank, mode, limit, ids, wordMode }) {
     bank, mode, wordMode,
     unlimited: limit === 0,
     qs: limit === 0 ? ids : ids.slice(0, limit),
-    i: 0, done: 0, correct: 0, cycle: 1, finished: false,
+    i: 0, done: 0, correct: 0, pendingReview: 0, cycle: 1, finished: false,
     ...freshStep()
   };
 }
@@ -62,11 +62,11 @@ export function leaveEntry(practice, question) {
 
 // Returns false when grading is not allowed in the current step.
 export function gradeRecall(practice, correct, automatic = false) {
-  if (practice.graded || (!automatic && practice.stage !== 'compare') || (correct && !practice.typed.trim())) return false;
+  if (practice.graded || (!automatic && practice.stage !== 'compare') || ((correct === true || correct === null) && !practice.typed.trim())) return false;
   practice.graded = true;
   practice.automatic = automatic;
   practice.stage = 'done';
-  practice.chosen = correct ? '__recall_ok' : '__recall_wrong';
+  practice.chosen = correct === null ? '__recall_pending' : correct ? '__recall_ok' : '__recall_wrong';
   return true;
 }
 
@@ -81,7 +81,8 @@ export function buildAttempt({ practice, question, correct, style, id, at, day }
     ok: correct,
     typed: style === 'input' ? practice.typed.slice(0, 600) : style === 'choice' ? String(practice.chosen) : '',
     mode: style === 'input' ? (isSentence(question) ? 'sentence' : 'recall') : style,
-    assessment: style === 'choice' || practice.automatic ? 'automatic' : 'self',
+    assessment: correct === null ? 'pending' : style === 'choice' || practice.automatic ? 'automatic' : 'self',
+    ...(correct === null ? { prompt: question.prompt, reference: question.answer } : {}),
     level: question.level || null,
     skill: question.skill || null
   };

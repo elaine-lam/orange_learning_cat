@@ -22,6 +22,14 @@ function masteryPanel(questions, records) {
     <p class="muted">掌握情況以每題最近一次作答為準（包含選擇題、自行輸入及自評），並非能力評級。</p>`);
 }
 
+function reviewPanel(reviews) {
+  const waiting = reviews.filter(review => !review.verdict);
+  const resolved = reviews.filter(review => review.verdict);
+  const labels = { natural: '正確且自然', acceptable: '正確，可更自然', grammar: '文法／搭配需改善', meaning: '意思有偏差' };
+  const entry = review => `<details class="entry"><summary><span class="tag">${html(labels[review.verdict] || '待評估')}</span> ${html(review.prompt || review.qid)}</summary><p><b>你嘅原句：</b>${html(review.typed)}</p><p><b>參考答案：</b>${html(review.reference || '')}</p>${review.feedback ? `<p class="explain">${html(review.feedback)}</p>` : '<p class="muted">下次請 ChatGPT 分析讀書貓紀錄時批改；唔會即時呼叫 AI。</p>'}</details>`;
+  return section(`<h2>AI 句子分析</h2><p class="muted">${waiting.length} 題待評估 · ${resolved.length} 題已批改；未批改唔計入正確率或錯題。</p>${waiting.slice().reverse().map(entry).join('')}${resolved.slice().reverse().map(entry).join('') || (!waiting.length ? '<p class="muted">造句時揀「唔確定，交畀 AI 分析」就可以加入。</p>' : '')}`);
+}
+
 function levelPanel(result) {
   return section(`<div class="line"><h2>日文程度</h2>
       <span class="tag">${html(result?.estimated || '待評估')}</span></div>
@@ -55,7 +63,7 @@ export function renderProgress(container) {
   container.innerHTML = `
     ${pageHead('學習進度')}
     ${statTiles([
-      [attempts.length, '總作答次數'],
+      [attempts.length, '已評分作答次數'],
       [percent(correct, attempts.length), '累計正確率'],
       [`${practised}/${questions.length}`, '已練習題目']
     ])}
@@ -63,6 +71,7 @@ export function renderProgress(container) {
       ${progressBar(today.count / today.goal)}`)}
     ${currentBank() ? masteryPanel(questions, records) : ''}
     ${levelPanel(app.data.levelProfile?.result)}
+    ${reviewPanel(app.data.reviews)}
     ${dailyLogPanel(attempts)}
     ${syncPanel()}
     ${backupPanel()}`;
@@ -79,7 +88,7 @@ export function renderProgress(container) {
 }
 
 function exportProgress() {
-  const payload = { app: 'reading-cat', version: 7, exported_at: new Date().toISOString(), events: app.data.attempts };
+  const payload = { app: 'reading-cat', version: 7, exported_at: new Date().toISOString(), events: [...app.data.attempts, ...app.data.reviews.filter(review => !review.verdict)], reviews: app.data.reviews };
   const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
@@ -97,7 +106,7 @@ async function importProgress(file) {
   const { accepted, skipped } = planImport(backup.events, {
     banks: app.data.banks,
     questions: app.data.questions,
-    known: app.data.attempts.map(attempt => attempt.id)
+    known: [...app.data.attempts, ...app.data.reviews].map(attempt => attempt.id)
   });
   if (!accepted.length) {
     return message(`冇新紀錄可以匯入${skipped ? `（略過 ${skipped} 筆無法對應題目嘅紀錄）` : ''}`, true);

@@ -1,11 +1,11 @@
 /**
- * 讀書貓 service worker · v7.5
+ * 讀書貓 service worker · v7.6
  * Cache static website files only. Never cache authenticated Supabase API data.
  * Both the v6 private page and v7 member page work as offline shells.
  */
 'use strict';
 
-const CACHE = 'reading-cat-shell-7.5-1';
+const CACHE = 'reading-cat-shell-7.6-1';
 const ASSETS = [
   './',
   './index.html',

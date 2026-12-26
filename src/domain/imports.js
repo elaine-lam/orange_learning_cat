@@ -4,7 +4,8 @@ const isValidEvent = raw => raw
   && typeof raw.qid === 'string'
   && Number.isFinite(Date.parse(raw.at))
   && typeof raw.day === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw.day)
-  && typeof raw.ok === 'boolean';
+  && (typeof raw.ok === 'boolean' || (raw.ok === null && raw.assessment === 'pending' && raw.mode === 'sentence' && typeof raw.typed === 'string' && raw.typed.trim().length > 0))
+  && raw.assessment !== 'ai_review'; // server-generated feedback cannot be forged via import
 
 // Events are only accepted for questions that exist in a bank this account can use; otherwise
 // the server would refuse them. v6 backups have no bank id, so each
@@ -30,7 +31,8 @@ export function planImport(events, { banks, questions, known }) {
       ok: raw.ok,
       typed: typeof raw.typed === 'string' ? raw.typed.slice(0, 600) : '',
       mode: typeof raw.mode === 'string' ? raw.mode : null,
-      assessment: typeof raw.assessment === 'string' ? raw.assessment : null,
+      assessment: raw.ok === null ? 'pending' : typeof raw.assessment === 'string' && raw.assessment !== 'pending' ? raw.assessment : null,
+      ...(raw.ok === null ? { prompt: typeof raw.prompt === 'string' ? raw.prompt.slice(0, 4000) : question.prompt, reference: typeof raw.reference === 'string' ? raw.reference.slice(0, 4000) : question.answer } : {}),
       level: question.level || null,
       skill: question.skill || null
     });

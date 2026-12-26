@@ -105,15 +105,18 @@ function bindRecall(container, practice, question) {
   onClick('reveal-recall', () => { practice.stage = 'compare'; updateStep(); });
   onClick('recall-right', () => grade(true));
   onClick('recall-wrong', () => grade(false));
+  onClick('recall-pending', () => { if (isSentence(question)) grade(null); });
 }
 
 function renderComplete(container, practice) {
   const goal = todaySummary().goal;
+  const waiting = practice.pendingReview || 0;
+  const graded = practice.done - waiting;
   container.innerHTML = section(`<div class="eyebrow">SESSION COMPLETE</div>
     <h1 lang="ja">お疲れさま。</h1>
-    <div class="big">${practice.correct}/${practice.done}</div>
-    <p class="muted">今次答啱／自評記得嘅題數</p>
-    ${progressBar(practice.done ? practice.correct / practice.done : 0)}
+    <div class="big">${practice.correct}/${graded}</div>
+    <p class="muted">今次答啱／已評分題數${waiting ? ` · ${waiting} 題待評估` : ''}</p>
+    ${progressBar(graded ? practice.correct / graded : 0)}
     <p>答錯嘅內容會留喺錯題及到期重溫；答啱嘅題目會逐步延長重溫間隔。</p>
     <div class="stack">
       <button type="button" id="again-goal" class="wide">繼續練習 ${goal} 題　→</button>

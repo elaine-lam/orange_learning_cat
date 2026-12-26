@@ -109,7 +109,7 @@ export function renderPracticeHome(container) {
     ${statTiles([
       [today.count, `今日作答 · 目標 ${today.goal}`],
       [dueQuestions(questions, records, todayKey()).length, '到期重溫'],
-      [percent(today.correct, today.count), '今日正確率']
+      [percent(today.correct, today.graded), '今日正確率']
     ])}
     ${setupPanel(questions, modes)}
     ${overview(questions)}

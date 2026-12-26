@@ -95,6 +95,7 @@ async function syncAll(reloadQuestions = false) {
   saveCache();
   await pullAttempts();
   await pushAttempts();
+  await pullReviews();
   saveCache();
   render(true);
 }
@@ -115,6 +116,18 @@ async function pullAttempts() {
     }
     if (results.length < 500) break;
   }
+}
+
+// Review results are mutable, unlike scored attempt events. Refresh by id and retain unsent local originals.
+async function pullReviews() {
+  const data = app.data;
+  const results = await api('reviews');
+  if (!Array.isArray(results)) throw Error('待評估紀錄格式唔正確');
+  const remote = new Map(results.map(item => [item.id, item]));
+  const local = new Set([...data.pending, ...data.rejected].filter(item => item.assessment === 'pending').map(item => item.id));
+  for (const item of data.reviews) if (local.has(item.id) && !remote.has(item.id)) remote.set(item.id, item);
+  data.reviews = [...remote.values()];
+  saveCache();
 }
 
 // The server refused this one answer (bank no longer shared, question deleted or invalid data).
@@ -153,7 +166,10 @@ export function syncSoon() {
 
 // Add answers to local history and queue them for upload.
 export function queueAttempts(events) {
-  app.data.attempts.push(...events);
+  for (const event of events) {
+    if (event.assessment === 'pending' && event.ok === null) app.data.reviews.push(event);
+    else app.data.attempts.push(event);
+  }
   app.data.pending.push(...events);
   saveCache();
   syncSoon();
