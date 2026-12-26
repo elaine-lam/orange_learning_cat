@@ -1,11 +1,11 @@
 /**
- * 讀書貓 service worker · v7.6.2
+ * 讀書貓 service worker · v7.6.3
  * Cache static website files only. Never cache authenticated Supabase API data.
  * Both the v6 private page and v7 member page work as offline shells.
  */
 'use strict';
 
-const CACHE = 'reading-cat-shell-7.6.2-1';
+const CACHE = 'reading-cat-shell-7.6.3-1';
 const ASSETS = [
   './',
   './index.html',
@@ -73,15 +73,19 @@ self.addEventListener('fetch', event => {
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
 
   if (event.request.mode === 'navigate') {
-    const offlineFile = url.pathname.endsWith('/legacy.html') ? './legacy.html' : './index.html';
-    event.respondWith(fetch(event.request)
-      .then(response => response.ok ? response : Promise.reject(Error('Unavailable')))
-      .catch(() => caches.match(offlineFile)));
+    // Use the same installed release for HTML and JS; do not mix network HTML with cached JS.
+    const page = url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html'
+      ? './index.html' : url.pathname === scope.pathname + 'legacy.html'
+      ? './legacy.html' : url.pathname === scope.pathname + 'beta.html'
+      ? './beta.html' : null;
+    if (page) event.respondWith(caches.open(CACHE)
+      .then(cache => cache.match(page))
+      .then(cached => cached || fetch(event.request)));
     return;
   }
 
   const staticAsset = ASSETS.some(path => new URL(path, scope).href === url.href);
   if (staticAsset) {
-    event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request)));
+    event.respondWith(caches.open(CACHE).then(cache => cache.match(event.request)).then(cached => cached || fetch(event.request)));
   }
 });

@@ -16,6 +16,9 @@ export function showShell() {
   $('app').hidden = false;
   $('logout').hidden = false;
   $('identity').textContent = app.data.profile?.role === 'owner' ? '管理員' : '學習會員';
+  // A previously cached HTML shell may still contain the retired anchor.
+  const retired = $('legacy-link');
+  if (retired) { retired.hidden = true; retired.removeAttribute('href'); }
 }
 
 // Also closes an account that was opened from the cache before the server refused it.

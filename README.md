@@ -48,7 +48,7 @@ orange_learning_cat/
 1. `npm start`，開 `http://127.0.0.1:8080/`（ES modules 唔可以直接用 `file://` 開）。
 2. 邏輯改 `src/domain/`，畫面改 `src/views/`，外觀改 `assets/css/app.css`。
 3. 提交前執行 `npm run check`（語法檢查及測試）。
-4. 新增或改名 `src/` 檔案要更新 `sw.js` 嘅 `ASSETS`（有測試把關）；任何靜態檔案更新都要提高 cache version。
+4. 新增或改名 `src/` 檔案要更新 `sw.js` 嘅 `ASSETS`（有測試把關）；任何靜態檔案更新都要提高 cache version。v7.6.3 起已知頁面及靜態資源由同一版 cache 提供，避免新版 HTML 配舊 JS；主頁保留不可見、無連結的舊 DOM 相容佔位，切勿移除而令仍使用舊快取的裝置出錯。更新不會清除 localStorage 或未同步作答。
 5. 使用者只需書籤／加入主畫面一次：`https://elaine-lam.github.io/orange_learning_cat/`。
 
 ## 資料庫更新
