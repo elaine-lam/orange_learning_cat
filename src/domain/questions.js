@@ -54,3 +54,9 @@ export function presentCategories(questions) {
 export const isSentence = question => ['e', 'l'].includes(categoryOf(question));
 // Only vocabulary offers options as a hint after a missed recall.
 export const canHint = question => categoryOf(question) === 'v' && choicesFor(question).length > 1;
+
+// Only the historical imported bank has a fixed count embedded in its stored name.
+// Keep its database title intact for old migration scripts; display the loaded count instead.
+export const bankDisplayName = bank => bank.title === '我的原有題庫 · 599 題' ? '我的原有題庫' : bank.title;
+export const bankCountLabel = questions => Array.isArray(questions) ? `${questions.length} 題` : '待同步';
+export const bankDisplayLabel = (bank, questions) => `${bankDisplayName(bank)} · ${bankCountLabel(questions)}`;

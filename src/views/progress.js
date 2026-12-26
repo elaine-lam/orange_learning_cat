@@ -1,5 +1,5 @@
 // 進度 tab: statistics, category mastery, daily log and backup.
-import { categoryOf, categoryText, presentCategories } from '../domain/questions.js';
+import { bankDisplayLabel, categoryOf, categoryText, presentCategories } from '../domain/questions.js';
 import { dailyTotals, todayKey } from '../domain/schedule.js';
 import { planImport } from '../domain/imports.js';
 import { app, currentBank, currentQuestions, recordsFor, todaySummary } from '../core/store.js';
@@ -17,7 +17,7 @@ function masteryPanel(questions, records) {
       ${progressBar(items.length ? known / items.length : 0)}`;
   }).join('');
   return section(`<h2>分類掌握情況</h2>
-    <p class="muted">${html(currentBank().title)}</p>
+    <p class="muted">${html(bankDisplayLabel(currentBank(), questions))}</p>
     ${rows || '<p class="muted">呢個題庫暫時冇題目。</p>'}
     <p class="muted">掌握情況以每題最近一次作答為準（包含選擇題、自行輸入及自評），並非能力評級。</p>`);
 }

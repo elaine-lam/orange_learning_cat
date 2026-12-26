@@ -1,4 +1,5 @@
 // Stateful widgets used by more than one view: bank selector and sync panel.
+import { bankDisplayLabel } from '../domain/questions.js';
 import { app, selectBank } from '../core/store.js';
 import { render } from '../core/router.js';
 import { syncNow } from '../core/sync.js';
@@ -9,7 +10,7 @@ export function bankSelector(label = '選擇練習題庫') {
   return `<label for="bank-select">${html(label)}</label>
     <select id="bank-select">${app.data.banks.map(bank =>
       `<option value="${html(bank.id)}" ${bank.id === app.data.selected ? 'selected' : ''}>
-        ${html(bank.title)} ${bank.visibility === 'shared' ? '· 共用' : '· 私人'}
+        ${html(bankDisplayLabel(bank, app.data.questions[bank.id]))} ${bank.visibility === 'shared' ? '· 共用' : '· 私人'}
       </option>`).join('')}</select>`;
 }
 

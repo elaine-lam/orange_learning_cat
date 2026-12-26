@@ -1,4 +1,5 @@
 // Create, share and fill private question banks.
+import { bankDisplayName, bankCountLabel } from '../domain/questions.js';
 import { LEVELS } from '../config.js';
 import { parseQuestionLines } from '../domain/imports.js';
 import { app, emptyBulkDraft, selectBank } from '../core/store.js';
@@ -21,12 +22,12 @@ export function renderBankManage(container, switcher) {
   `);
   const cards = app.data.banks.map(bank => {
     const mine = bank.mine;
-    const count = (app.data.questions[bank.id] || []).length;
+    const count = bankCountLabel(app.data.questions[bank.id]);
     const isSelected = bank.id === app.data.selected;
     return section(`
-      <div class="line"><h2>${html(bank.title)}</h2>
+      <div class="line"><h2>${html(bankDisplayName(bank))}</h2>
         <span class="tag">${bank.visibility === 'shared' ? '共用題庫' : '私人題庫'}</span></div>
-      <p class="muted">${mine ? '由你管理' : '其他會員分享'} · ${count} 題</p>
+      <p class="muted">${mine ? '由你管理' : '其他會員分享'} · ${html(count)}</p>
       <div class="btn-row">
         <button type="button" class="secondary small" data-open="${html(bank.id)}">選擇練習</button>
         ${mine ? `<button type="button" class="outline small" data-share="${html(bank.id)}">
